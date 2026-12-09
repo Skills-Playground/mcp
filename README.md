@@ -43,7 +43,7 @@ claude mcp add --transport http skills-playground https://mcp.skillsplayground.c
 Or install this repo as a Claude plugin, which adds the connector and the onboarding skill together:
 
 ```bash
-claude plugin marketplace add SkillsPlayground/mcp
+claude plugin marketplace add Skills-Playground/mcp
 claude plugin install skills-playground@skills-playground
 ```
 
@@ -142,7 +142,7 @@ The connector uses search-then-load: the agent searches the library, reads a ski
 Install it on its own with the [skills CLI from skills.sh](https://skills.sh):
 
 ```bash
-npx skills add SkillsPlayground/mcp
+npx skills add Skills-Playground/mcp
 ```
 
 ## What's in this repo
