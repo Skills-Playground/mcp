@@ -1,0 +1,22 @@
+{
+  "name": "skills-playground",
+  "displayName": "Skills Playground",
+  "version": "1.0.0",
+  "description": "Share team agent skills without monorepo clashes. Connects Cursor to the Skills Playground MCP endpoint and adds an onboarding skill for searching, loading, installing and publishing skills.",
+  "author": {
+    "name": "Skills Playground",
+    "email": "info@skillsplayground.com"
+  },
+  "homepage": "https://skillsplayground.com",
+  "repository": "https://github.com/SkillsPlayground/mcp",
+  "keywords": [
+    "agent skills",
+    "skills",
+    "skill registry",
+    "SKILL.md",
+    "team skills",
+    "namespaces",
+    "mcp"
+  ],
+  "logo": "assets/logo.png"
+}

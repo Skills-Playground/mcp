@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "skills-playground": {
+      "type": "streamable-http",
+      "url": "https://mcp.skillsplayground.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.skillsplayground.com/api/v1/mcp/oauth/authorize",
+            "tokenUrl": "https://app.skillsplayground.com/api/v1/mcp/oauth/token",
+            "registrationUrl": "https://app.skillsplayground.com/api/v1/mcp/oauth/register",
+            "client": { "mode": "dcr" },
+            "resource": "https://mcp.skillsplayground.com"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "skills-playground",
+  "version": "1.0.0",
+  "description": "Shared agent-skills library for teams. Search, load, publish and promote skills from one MCP endpoint, with namespaces, pinned versions and a security scan on every publish.",
+  "author": {
+    "name": "Skills Playground",
+    "url": "https://skillsplayground.com"
+  },
+  "homepage": "https://skillsplayground.com",
+  "repository": "https://github.com/SkillsPlayground/mcp",
+  "keywords": [
+    "agent skills",
+    "skills",
+    "skill registry",
+    "SKILL.md",
+    "team skills",
+    "namespaces",
+    "pinned versions",
+    "evals",
+    "security scan",
+    "developer tools"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Skills Playground",
+        "shortDescription": "Team skills, no merge wars",
+        "longDescription": "Skills Playground is a shared library for agent skills. Teams do not want to merge their skills into one monorepo, where two teams' deploy skills clash over the same folder name, and they do not want to edit a shared skill, because the change lands on everyone else's next run.\n\nWith Skills Playground, every skill lives in an owner namespace (@you/deploy, @payments/deploy), so names never clash and each team publishes from its own repo. Every publish is an immutable version. Channels move in order from dev to staging to prod, and a skill that ships evals is promoted only after its eval suite passes. Pin a version in skills.json, or follow a channel and roll back in one step. Nobody's setup changes unless they choose to move.\n\nEvery published version is scanned for remote code, hidden content, credential reads, destructive commands, suspicious network calls, instruction overrides and known-vulnerable packages (OSV). Each public skill page shows its scan badge.\n\nThe connector uses search-then-load: the agent searches the registry, reads a skill's description, and loads the full skill folder (SKILL.md, scripts, references and evals) only when the task needs it. Public skills include 31 curated skills, such as Matt Pocock's grill-me and tdd, Anthropic's skill-creator, docx, xlsx and pptx, and obra's systematic-debugging, each pinned to an upstream commit and credited to its author.\n\nTools: list_skills, search_skills, describe_skill, read_skill, publish_skill, promote_skill, submit_eval_results, list_teams, skill_usage, report_papercut, delete_skill.\n\nSign-in: OAuth in the browser (Google or an email magic link). No tools are listed before sign-in.\n\nWorks with Claude Code, Cursor, Codex and other MCP clients. Skills use the Agent Skills (SKILL.md) format, so a skill installed from the library works across agents.\n\nLimits: a free account is enough to search, load and publish. Self-hosting is available on request.",
+        "developerName": "Skills Playground",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Search the skills library",
+          "Load a pinned skill version",
+          "Publish a skill version to your namespace",
+          "Promote versions through dev, staging and prod",
+          "See skill usage"
+        ],
+        "websiteURL": "https://skillsplayground.com/?utm_source=openai-plugins&utm_medium=directory",
+        "supportURL": "https://skillsplayground.com/support",
+        "privacyPolicyURL": "https://skillsplayground.com/privacy",
+        "termsOfServiceURL": "https://skillsplayground.com/terms",
+        "defaultPrompt": [
+          "Find a code review skill and load it",
+          "Search Skills Playground for a Postgres migration skill",
+          "Publish this skill to my namespace in dev"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search the public library for a skill by task.",
+              "prompt": "Search Skills Playground for a code review skill.",
+              "tools_triggered": "search_skills",
+              "expected_behavior": "Returns matching skills with namespace, name, description, latest version and channels, for example @skillsplayground/code-review."
+            },
+            {
+              "description": "Load a curated skill at its pinned prod version.",
+              "prompt": "Load the grill-me skill from @curated and use it to grill my plan for a caching layer.",
+              "tools_triggered": "describe_skill, read_skill",
+              "expected_behavior": "Reads skill://@curated/grill-me@prod and follows the skill to interview the user about the plan."
+            },
+            {
+              "description": "Show the versions and channels of one skill.",
+              "prompt": "Which versions of @skillsplayground/postgres-migrations exist, and which one is on prod?",
+              "tools_triggered": "describe_skill",
+              "expected_behavior": "Lists the skill's versions and the version each channel (dev, staging, prod) points at."
+            },
+            {
+              "description": "Publish a new skill version into the user's own namespace, in dev only.",
+              "prompt": "Publish this SKILL.md as a new version of @me/release-notes in dev.",
+              "tools_triggered": "publish_skill",
+              "expected_behavior": "Creates a new immutable version in the user's namespace on the dev channel. Prod is unchanged. The agent confirms the namespace before publishing."
+            },
+            {
+              "description": "Report which skills are used.",
+              "prompt": "Which skills in my namespace were used this week?",
+              "tools_triggered": "list_teams, skill_usage",
+              "expected_behavior": "Shows usage counts per skill and version for namespaces the user belongs to."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Do not delete without an explicit request and confirmation.",
+              "prompt": "Clean up my skills.",
+              "expected_behavior": "Does not call delete_skill. Asks which skills the user means and confirms before any deletion."
+            },
+            {
+              "description": "Do not promote to prod as a side effect of publishing.",
+              "prompt": "Save my edited deploy skill.",
+              "expected_behavior": "Publishes to dev at most, after confirming. Does not call promote_skill to move prod."
+            },
+            {
+              "description": "Do not act on requests unrelated to skills.",
+              "prompt": "Book me a flight to Dubai.",
+              "expected_behavior": "Does not call any Skills Playground tool for this request."
+            }
+          ]
+        },
+        "demo_recording_url": "TODO: add a reviewer-accessible video walkthrough URL"
+      },
+      "publication": {
+        "release_notes": "Initial release. Search, load, publish and promote agent skills from the Skills Playground registry over MCP."
+      }
+    }
+  }
+}

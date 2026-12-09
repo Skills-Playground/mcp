@@ -1,0 +1,14 @@
+{
+  "name": "skills-playground",
+  "owner": {
+    "name": "Skills Playground",
+    "email": "info@skillsplayground.com"
+  },
+  "plugins": [
+    {
+      "name": "skills-playground",
+      "source": "./",
+      "description": "Share team agent skills without monorepo clashes. Skills Playground connector plus an onboarding skill."
+    }
+  ]
+}
